@@ -1,0 +1,92 @@
+var i = 0;
+var j = 0;
+var aux = 0;
+
+
+escreva("===== Exercício 1: menor elemento =====");
+var v1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+para (i = 0; i < 20; i = i + 1) {
+    v1[i] = aleatório_entre(1, 101);
+}
+escreva(v1);
+
+var menor = v1[0];
+var posicao = 0;
+para (i = 1; i < 20; i = i + 1) {
+    se (v1[i] < menor) {
+        menor = v1[i];
+        posicao = i;
+    }
+}
+escreva("Menor elemento: " + texto(menor));
+escreva("Posição: " + texto(posicao));
+
+
+escreva("===== Exercício 2: contar pares =====");
+var v2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+para (i = 0; i < 20; i = i + 1) {
+    v2[i] = aleatório_entre(1, 101);
+}
+escreva(v2);
+
+var pares = 0;
+para (i = 0; i < 20; i = i + 1) {
+    se (v2[i] % 2 == 0) {
+        pares = pares + 1;
+    }
+}
+escreva("Quantidade de números pares: " + texto(pares));
+
+
+escreva("===== Exercício 3: ordenação crescente =====");
+var v3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+para (i = 0; i < 10; i = i + 1) {
+    v3[i] = aleatório_entre(1, 101);
+}
+escreva("Vetor original:");
+escreva(v3);
+
+
+para (i = 0; i < 10; i = i + 1) {
+    para (j = 0; j < 9 - i; j = j + 1) {
+        se (v3[j] > v3[j + 1]) {
+            aux = v3[j];
+            v3[j] = v3[j + 1];
+            v3[j + 1] = aux;
+        }
+    }
+}
+escreva("Vetor ordenado:");
+escreva(v3);
+
+
+escreva("===== Exercício 4: inverter vetor =====");
+var v4 = [0, 0, 0, 0, 0, 0, 0, 0];
+para (i = 0; i < 8; i = i + 1) {
+    v4[i] = aleatório_entre(1, 101);
+}
+escreva("Vetor original:");
+escreva(v4);
+
+
+para (i = 0; i < 4; i = i + 1) {
+    aux = v4[i];
+    v4[i] = v4[7 - i];
+    v4[7 - i] = aux;
+}
+escreva("Vetor invertido:");
+escreva(v4);
+
+escreva("===== Exercício 5: produto de S por A =====");
+var S = [0, 0, 0, 0, 0, 0];
+para (i = 0; i < 6; i = i + 1) {
+    S[i] = aleatório_entre(1, 21);
+}
+var A = 3;
+escreva("Vetor S:");
+escreva(S);
+escreva("A = " + texto(A));
+
+para (i = 0; i < 6; i = i + 1) {
+    escreva(texto(S[i]) + " x " + texto(A) + " = " + texto(S[i] * A));
+}

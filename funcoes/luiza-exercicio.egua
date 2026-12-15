@@ -1,0 +1,99 @@
+var matriz = [
+    [15, 40, 75],
+    [55, 85, 30],
+    [90, 10, 45]
+];
+
+função somaDiagonalPrincipal(m) {
+    var soma = 0;
+    var i = 0;
+    para (i = 0; i < 3; i = i + 1) {
+        soma = soma + m[i][i];
+    }
+    retorna soma;
+}
+
+função somaDiagonalSecundaria(m) {
+    var soma = 0;
+    var i = 0;
+    para (i = 0; i < 3; i = i + 1) {
+        soma = soma + m[i][2 - i];
+    }
+    retorna soma;
+}
+
+função somaLinhas(m) {
+    var soma = 0;
+    var i = 0;
+    var j = 0;
+    para (i = 0; i < 3; i = i + 1) {
+        soma = 0;
+        para (j = 0; j < 3; j = j + 1) {
+            soma = soma + m[i][j];
+        }
+        escreva("Linha " + texto(i + 1) + ": " + texto(soma));
+    }
+}
+
+função somaColunas(m) {
+    var soma = 0;
+    var i = 0;
+    var j = 0;
+    para (j = 0; j < 3; j = j + 1) {
+        soma = 0;
+        para (i = 0; i < 3; i = i + 1) {
+            soma = soma + m[i][j];
+        }
+        escreva("Coluna " + texto(j + 1) + ": " + texto(soma));
+    }
+}
+
+função somaTotal(m) {
+    var soma = 0;
+    var i = 0;
+    var j = 0;
+    para (i = 0; i < 3; i = i + 1) {
+        para (j = 0; j < 3; j = j + 1) {
+            soma = soma + m[i][j];
+        }
+    }
+    retorna soma;
+}
+
+função mediaElementos(m) {
+    retorna somaTotal(m) / 9;
+}
+
+var opcao = -1;
+
+enquanto (opcao != 0) {
+    escreva("===== MENU DE OPERAÇÕES =====");
+    escreva("1 - Soma da diagonal principal");
+    escreva("2 - Soma da diagonal secundária");
+    escreva("3 - Soma dos elementos de cada linha");
+    escreva("4 - Soma dos elementos de cada coluna");
+    escreva("5 - Soma de todos os elementos");
+    escreva("6 - Média de todos os elementos");
+    escreva("0 - Sair");
+    escreva("Digite a opção desejada:");
+
+    opcao = inteiro(leia());
+
+    se (opcao == 1) {
+        escreva("Soma da diagonal principal: " + texto(somaDiagonalPrincipal(matriz)));
+    } senão se (opcao == 2) {
+        escreva("Soma da diagonal secundária: " + texto(somaDiagonalSecundaria(matriz)));
+    } senão se (opcao == 3) {
+        somaLinhas(matriz);
+    } senão se (opcao == 4) {
+        somaColunas(matriz);
+    } senão se (opcao == 5) {
+        escreva("Soma de todos os elementos: " + texto(somaTotal(matriz)));
+    } senão se (opcao == 6) {
+        escreva("Média de todos os elementos: " + texto(mediaElementos(matriz)));
+    } senão se (opcao == 0) {
+        escreva("Encerrando o programa...");
+    } senão {
+        escreva("Opção inválida! Tente novamente.");
+    }
+}
